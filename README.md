@@ -17,10 +17,20 @@ The host reviews, signs, commits, and pushes.
 The container user is `node`.
 It can run the firewall script through `sudo` and nothing else.
 
+## Get the image
+
+Releases are published for amd64 and arm64:
+
+```bash
+docker pull ghcr.io/ryanspletzer/claude-devcontainer:latest
+```
+
+Each release is also tagged with its version, for example `:0.1.0`.
+
 ## Build
 
 ```bash
-make build   # builds ghcr.io/ryanspletzer/claude-devcontainer:latest (local only; not published)
+make build   # builds ghcr.io/ryanspletzer/claude-devcontainer:latest locally
 make smoke   # builds, runs the firewall self-test, checks the tools
 make check   # lint and smoke
 ```

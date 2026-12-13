@@ -2,6 +2,9 @@ FROM ghcr.io/astral-sh/uv:0.13.15 AS uv
 
 FROM node:24-trixie-slim
 
+# Links the published package to its repo on GitHub.
+LABEL org.opencontainers.image.source="https://github.com/ryanspletzer/claude-devcontainer"
+
 # Claude Code is updated by rebuilding the image; the auto-updater is off.
 ARG CLAUDE_CODE_VERSION=latest
 ARG MARKDOWNLINT_CLI2_VERSION=0.24.2
