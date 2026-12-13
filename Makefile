@@ -10,7 +10,7 @@ build:
 # the container user has no general sudo.
 smoke: build
 	docker run --rm --cap-add NET_ADMIN --cap-add NET_RAW --user root $(IMAGE):$(TAG) /usr/local/bin/init-firewall.sh
-	docker run --rm $(IMAGE):$(TAG) sh -c 'claude --version && uv --version && command -v markdownlint-cli2 >/dev/null && ! sudo -n true 2>/dev/null'
+	docker run --rm $(IMAGE):$(TAG) sh -c 'claude --version && uv --version && bun --version && markdownlint-cli2 --version >/dev/null && grep -q "minimumReleaseAge = 259200" ~/.bunfig.toml && ! sudo -n true 2>/dev/null'
 
 lint-shell:
 	shellcheck image/init-firewall.sh

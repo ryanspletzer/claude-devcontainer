@@ -1,4 +1,5 @@
 FROM ghcr.io/astral-sh/uv:0.13.15 AS uv
+FROM oven/bun:1.4.5-slim AS bun
 
 FROM node:24-trixie-slim
 
@@ -34,16 +35,26 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 COPY --from=uv /uv /uvx /usr/local/bin/
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s bun /usr/local/bin/bunx
 
-# The three-day dependency cool-down, for this build and for npm in the
-# container. npm reads min-release-age from 11.10; fail on an older one
-# instead of silently installing without the gate.
+# The three-day dependency cool-down, for this build and for the container
+# user, in each package manager's own unit: days for npm, seconds for Bun.
+# npm reads min-release-age from 11.10; fail on an older one instead of
+# silently installing without the gate.
+COPY bunfig.toml /root/.bunfig.toml
+COPY bunfig.toml /home/node/.bunfig.toml
 RUN npm config set --global min-release-age=3 \
-  && test "$(npm config get min-release-age)" = "3" \
-  && npm install --global --min-release-age=3 \
-    "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
-    "markdownlint-cli2@${MARKDOWNLINT_CLI2_VERSION}" \
+  && test "$(npm config get min-release-age)" = "3"
+
+# Bun is the package manager for everything except Claude Code.
+# Bun's cool-down also skips releases that were superseded within the window,
+# which would hold a package that ships daily about a week further back, so
+# Claude Code alone is installed with npm.
+RUN npm install --global --min-release-age=3 "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
   && npm cache clean --force
+RUN BUN_INSTALL=/usr/local bun add --global "markdownlint-cli2@${MARKDOWNLINT_CLI2_VERSION}" \
+  && rm -rf /root/.bun/install/cache
 
 COPY --chmod=0755 init-firewall.sh /usr/local/bin/init-firewall.sh
 COPY allowed-domains.txt /etc/claude-firewall/allowed-domains.txt
