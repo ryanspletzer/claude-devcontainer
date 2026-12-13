@@ -17,6 +17,13 @@ The config template and the `claude-box` launcher that use it live in the `devco
 There is no formatter or type-check step.
 `make smoke` needs a running Docker daemon.
 
+## Releases
+
+A signed, annotated `vMAJOR.MINOR.PATCH` tag on `main` triggers `release.yml`,
+which builds, smoke-tests, and publishes the image to GHCR for amd64 and arm64.
+Update `CHANGELOG.md` in the pull request that precedes the tag.
+Never push an image from a laptop.
+
 ## Rules for changes
 
 - The firewall must fail closed.
