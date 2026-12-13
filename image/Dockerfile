@@ -1,7 +1,7 @@
 FROM ghcr.io/astral-sh/uv:0.13.15 AS uv
 FROM oven/bun:1.4.5-slim AS bun
 
-FROM node:24-trixie-slim
+FROM node:26-trixie-slim
 
 # Links the published package to its repo on GitHub.
 LABEL org.opencontainers.image.source="https://github.com/ryanspletzer/claude-devcontainer"
