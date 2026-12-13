@@ -1,0 +1,3 @@
+# The three-day dependency cool-down, in seconds.
+[install]
+minimumReleaseAge = 259200

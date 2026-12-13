@@ -6,6 +6,17 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
+### Added
+
+- Bun 1.4.5, with the three-day cool-down set in the container user's `bunfig.toml`.
+
+### Changed
+
+- markdownlint-cli2 is installed with Bun.
+  Claude Code is still installed with npm, whose cool-down tracks its daily releases more closely than Bun's.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added
@@ -17,5 +28,6 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A managed Claude Code memory file describing the container's limits to the agent.
 - Multi-architecture (amd64 and arm64) images published to `ghcr.io/ryanspletzer/claude-devcontainer`.
 
-[Unreleased]: https://github.com/ryanspletzer/claude-devcontainer/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ryanspletzer/claude-devcontainer/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ryanspletzer/claude-devcontainer/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ryanspletzer/claude-devcontainer/releases/tag/v0.1.0

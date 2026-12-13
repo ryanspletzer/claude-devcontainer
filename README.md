@@ -9,7 +9,7 @@ The host reviews, signs, commits, and pushes.
 ## What the image contains
 
 - Claude Code, with the auto-updater off (rebuild the image to update it).
-- Node 24, uv, git, `gh`, `jq`, ripgrep, shellcheck, markdownlint-cli2, and Python 3.
+- Node 24, Bun, uv, git, `gh`, `jq`, ripgrep, shellcheck, markdownlint-cli2, and Python 3.
 - `init-firewall.sh`, a default-deny egress firewall.
 - A system git config that requires signing, so a commit attempted inside fails instead of landing unsigned.
 - A managed Claude Code memory file that tells the agent it is in a container and what that means.
