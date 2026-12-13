@@ -1,0 +1,9 @@
+# System git config for the container.
+# The signing key never enters the container, so signing is required here
+# on purpose: a commit or tag attempted inside fails instead of landing unsigned.
+[commit]
+  gpgsign = true
+[tag]
+  gpgsign = true
+[safe]
+  directory = *

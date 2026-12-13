@@ -1,0 +1,6 @@
+# Normalize every text file to LF in the repo and in the working tree.
+* text=auto eol=lf
+
+# Better hunk headers in diffs.
+*.md diff=markdown
+*.sh diff=bash

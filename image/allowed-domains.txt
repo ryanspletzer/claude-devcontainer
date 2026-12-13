@@ -1,0 +1,21 @@
+# Domains the container may reach on tcp/443, one per line.
+# GitHub's published address ranges (web, api, git) are always allowed.
+# Each name is resolved to its A records when the firewall starts;
+# re-run `sudo /usr/local/bin/init-firewall.sh` to refresh them.
+
+# Claude Code: API and sign-in
+api.anthropic.com
+console.anthropic.com
+platform.claude.com
+claude.ai
+
+# Package registries
+registry.npmjs.org
+pypi.org
+files.pythonhosted.org
+
+# GitHub downloads served outside the published ranges
+# (release assets, raw files; uv fetches Python builds from here)
+objects.githubusercontent.com
+raw.githubusercontent.com
+release-assets.githubusercontent.com

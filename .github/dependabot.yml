@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Group all action bumps into one PR so multi-step actions stay in lockstep.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns:
+          - "*"
+  # Base images in image/Dockerfile.
+  - package-ecosystem: docker
+    directory: "/image"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+      include: scope

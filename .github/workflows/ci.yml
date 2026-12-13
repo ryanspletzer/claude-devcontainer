@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Pins the uv binary; bump deliberately.
+  UV_VERSION: "0.13.15"
+
+jobs:
+  markdown:
+    name: Lint Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run markdownlint-cli2
+        run: |
+          # .npmrc holds the dependency cool-down; fail if this npm is too
+          # old to read it (min-release-age needs npm 11.10 or later).
+          npm --version
+          test "$(npm config get min-release-age)" = "3"
+          make lint-md
+
+  workflows:
+    name: Lint workflows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run actionlint
+        # Tag is documentation; the digest is what docker actually pulls.
+        # Refresh both together when bumping (Dependabot cannot see images
+        # inside run steps).
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.7@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 -color
+
+  lint:
+    name: Lint shell and YAML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+
+      - name: Run shellcheck
+        run: make lint-shell
+
+      - name: Run yamllint
+        run: make lint-yaml
+
+  image:
+    name: Build and smoke-test image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build image and run the firewall self-test
+        run: make smoke
+
+  summary:
+    name: CI Summary
+    # The only check the protect-main ruleset requires, so jobs can be added
+    # or renamed without touching the ruleset.
+    runs-on: ubuntu-latest
+    needs: [markdown, workflows, lint, image]
+    if: always()
+    steps:
+      - name: Check job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            case "$result" in
+              success | skipped) ;;
+              *)
+                echo "A required job ended with: $result"
+                exit 1
+                ;;
+            esac
+          done
+          echo "All required jobs passed."
