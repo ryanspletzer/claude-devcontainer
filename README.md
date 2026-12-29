@@ -1,5 +1,7 @@
 # claude-devcontainer
 
+[![CI](https://github.com/ryanspletzer/claude-devcontainer/actions/workflows/ci.yml/badge.svg)](https://github.com/ryanspletzer/claude-devcontainer/actions/workflows/ci.yml)
+
 A base container image for running [Claude Code](https://claude.com/claude-code) against a repo
 without giving it the host.
 
