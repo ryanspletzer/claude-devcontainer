@@ -1,7 +1,11 @@
 IMAGE ?= ghcr.io/ryanspletzer/claude-devcontainer
 TAG ?= latest
+# Exact versions, each installed from PyPI under the dependency cool-down.
+ZIZMOR = uvx --exclude-newer "3 days" zizmor@1.33.1
+TYPOS = uvx --exclude-newer "3 days" typos@1.53.0
+BETTERLEAKS = uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks
 
-.PHONY: build smoke lint lint-shell lint-yaml lint-md check
+.PHONY: build smoke lint lint-shell lint-yaml lint-md audit spell secrets check
 
 build:
 	docker build --tag $(IMAGE):$(TAG) image
@@ -23,4 +27,16 @@ lint-md:
 
 lint: lint-shell lint-yaml lint-md
 
-check: lint smoke
+# Config is .github/zizmor.yml.
+audit:
+	$(ZIZMOR) .github/
+
+# Config is .typos.toml.
+spell:
+	$(TYPOS)
+
+# Every commit, not the working tree: a tree scan also reads ignored files.
+secrets:
+	$(BETTERLEAKS) git . --redact --no-banner
+
+check: lint audit spell secrets smoke
