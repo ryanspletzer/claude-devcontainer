@@ -34,7 +34,7 @@ Each release is also tagged with its version, for example `:0.1.0`.
 ```bash
 make build   # builds ghcr.io/ryanspletzer/claude-devcontainer:latest locally
 make smoke   # builds, runs the firewall self-test, checks the tools
-make check   # lint and smoke
+make check   # lint, zizmor, typos, betterleaks, and smoke
 ```
 
 ## Use

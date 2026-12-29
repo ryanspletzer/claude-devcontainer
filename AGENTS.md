@@ -12,6 +12,9 @@ The config template and the `claude-box` launcher that use it live in the `devco
 | Build | `make build` |
 | Lint (shell, YAML, Markdown) | `make lint` |
 | Test | `make smoke` |
+| Workflow audit (zizmor) | `make audit` |
+| Spelling (typos) | `make spell` |
+| Secret scan of the git history (betterleaks) | `make secrets` |
 | Everything | `make check` |
 
 There is no formatter or type-check step.
