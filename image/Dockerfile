@@ -1,5 +1,5 @@
 FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
-FROM oven/bun:1.4.5-slim AS bun
+FROM oven/bun:1.5.0-slim AS bun
 
 FROM node:26-trixie-slim
 
