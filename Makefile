@@ -23,7 +23,7 @@ lint-yaml:
 	uvx --exclude-newer "3 days" yamllint .
 
 lint-md:
-	npx --yes markdownlint-cli2@0.24.2 "**/*.md"
+	npx --yes markdownlint-cli2@0.25.0 "**/*.md"
 
 lint: lint-shell lint-yaml lint-md
 
